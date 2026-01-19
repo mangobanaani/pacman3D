@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { initRenderer } from './game/renderer'
 import { createGameRunner } from './game/runner'
+import { initGameSystems } from './game/setup'
 
 function App() {
   const ref = useRef<HTMLDivElement | null>(null)
@@ -10,6 +11,7 @@ function App() {
     const { renderer, scene, camera } = initRenderer(ref.current)
     const runner = createGameRunner()
     runner.start(scene, camera, renderer)
+    void initGameSystems()
     return () => runner.stop()
   }, [])
 

@@ -10,6 +10,10 @@ vi.mock('./game/runner', () => ({
   createGameRunner: () => ({ start: vi.fn(), stop: vi.fn() }),
 }));
 
+vi.mock('./game/setup', () => ({
+  initGameSystems: () => Promise.resolve({ world: { colliders: { len: () => 1 } } }),
+}));
+
 test('renders game root container', () => {
   render(<App />);
   const root = screen.getByTestId('game-root');
