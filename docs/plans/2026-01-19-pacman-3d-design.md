@@ -3,13 +3,13 @@
 Date: 2026-01-19
 
 ## Summary
-Build a classic Pac-Man experience with a 3D, high-poly look. The maze follows the original layout, rendered as an extruded 3D labyrinth. Gameplay uses continuous 3D movement with physics (Rapier), approximating arcade timing and ghost behaviors. React is only the shell; the game runs in a fixed-step ECS loop with raw three.js rendering.
+Build a classic Pac-Man experience with a 3D, high-poly look. The maze follows the original layout, rendered as an extruded 3D labyrinth. Gameplay uses hybrid movement (continuous with junction snapping) driven by physics (Rapier), approximating arcade timing and ghost behaviors. React is only the shell; the game runs in a fixed-step ECS loop with raw three.js rendering.
 
 ## Goals
 - Classic maze layout, 3D extruded walls, high-poly meshes.
 - Procedural geometry for characters and maze, with optional glTF export for Blender edits.
-- Continuous 3D movement (not tile-locked) with approximate arcade rules.
-- Camera follows Pac-Man from above and rotates with his movement direction.
+- Hybrid movement: continuous steering with auto-snap at junctions for arcade feel.
+- Overhead follow camera that rotates with Pac-Man's movement direction.
 - Desktop keyboard controls + mobile swipe controls.
 - C-64 style procedural audio via WebAudio.
 - 3D in-world HUD (score, lives, level).
@@ -35,15 +35,16 @@ Build a classic Pac-Man experience with a 3D, high-poly look. The maze follows t
 
 ## System Order (per tick)
 1. Input (keyboard + swipe) -> InputIntent
-2. Movement steering -> apply forces/impulses
-3. Ghost AI state machines and targeting
-4. Physics step (Rapier)
-5. Transform sync (physics -> ECS)
-6. Interactions (pellets, energizers, collisions)
-7. Score/Lives/Level updates
-8. Animation (mouth angle, bobbing, horn sway)
-9. Audio events (procedural WebAudio cues)
-10. Render sync (ECS -> three.js meshes)
+2. Junction alignment/snap (grid + requested direction)
+3. Movement steering -> apply forces/impulses
+4. Ghost AI state machines and targeting
+5. Physics step (Rapier)
+6. Transform sync (physics -> ECS)
+7. Interactions (pellets, energizers, collisions)
+8. Score/Lives/Level updates
+9. Animation (mouth angle, bobbing, horn sway)
+10. Audio events (procedural WebAudio cues)
+11. Render sync (ECS -> three.js meshes)
 
 ## World + Meshes
 - **Maze**: classic Pac-Man layout, extruded into 3D walls. Bevels and rounded edges for high-poly look.
@@ -56,7 +57,7 @@ Build a classic Pac-Man experience with a 3D, high-poly look. The maze follows t
 
 ## Camera
 - Overhead view, follows Pac-Man position.
-- Rotates to face Pac-Man's movement direction.
+- Rotates to face Pac-Man's movement direction (default mode).
 - Slight damping for smooth motion.
 
 ## Controls
@@ -65,8 +66,8 @@ Build a classic Pac-Man experience with a 3D, high-poly look. The maze follows t
 
 ## Gameplay Rules (Approximate Arcade)
 - Scatter/chase cycles, frightened mode timing, tunnel slowdowns.
-- Classic ghost targeting formulas adapted to continuous motion.
-- Collisions are physics-based, not tile-center locked.
+- Classic ghost targeting formulas adapted to hybrid movement.
+- Collisions are physics-based with grid-aligned turn snapping.
 - Level progression increases speed/AI timings.
 
 ## HUD (In-World)

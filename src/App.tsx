@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { initRenderer } from './game/renderer'
 import { createGameRunner } from './game/runner'
 import { initGameSystems } from './game/setup'
+import { attachKeyboardControls } from './game/input/controls'
 
 function App() {
   const ref = useRef<HTMLDivElement | null>(null)
@@ -10,9 +11,17 @@ function App() {
     if (!ref.current) return
     const { renderer, scene, camera } = initRenderer(ref.current)
     const runner = createGameRunner()
-    runner.start(scene, camera, renderer)
-    void initGameSystems()
-    return () => runner.stop()
+    let detach: (() => void) | null = null
+
+    void initGameSystems(camera).then((systems) => {
+      detach = attachKeyboardControls((dir) => systems.setDesiredDir(dir))
+      runner.start(scene, camera, renderer, () => systems.update())
+    })
+
+    return () => {
+      detach?.()
+      runner.stop()
+    }
   }, [])
 
   return (
