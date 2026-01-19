@@ -14,7 +14,11 @@ function App() {
       data-testid="game-root"
       ref={ref}
       style={{ width: '100vw', height: '100vh' }}
-    />
+    >
+      <div data-hud="score" style={{ position: 'absolute', top: 12, left: 12 }}>
+        Score 0
+      </div>
+    </div>
   )
 }
 
