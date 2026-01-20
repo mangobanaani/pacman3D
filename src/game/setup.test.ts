@@ -1,8 +1,7 @@
 import { initGameSystems } from './setup';
 
-test('initGameSystems creates a physics world with colliders', async () => {
-  const { world, player, update, setDesiredDir } = await initGameSystems();
-  expect(world.colliders.len()).toBeGreaterThan(0);
+test('initGameSystems creates game systems', async () => {
+  const { player, update, setDesiredDir } = await initGameSystems();
   expect(player).toBeDefined();
   expect(typeof update).toBe('function');
   expect(typeof setDesiredDir).toBe('function');

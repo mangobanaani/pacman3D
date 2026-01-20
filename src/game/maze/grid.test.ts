@@ -13,8 +13,9 @@ test('isWalkable returns false for walls', () => {
   expect(isWalkable(layout, 1, 1)).toBe(true);
 });
 
-test('toGrid rounds to nearest tile center', () => {
-  expect(toGrid({ x: 1.2, z: 2.6 })).toEqual({ x: 1, z: 3 });
+test('toGrid floors to get tile index', () => {
+  expect(toGrid({ x: 1.5, z: 2.5 })).toEqual({ x: 1, z: 2 });
+  expect(toGrid({ x: 1.9, z: 2.9 })).toEqual({ x: 1, z: 2 });
 });
 
 test('toWorld returns world coordinates for grid', () => {

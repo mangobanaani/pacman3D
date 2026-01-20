@@ -8,7 +8,7 @@ export async function createPhysicsWorld(layout: string[]) {
   const walls = buildWallColliders(layout);
   for (const wall of walls) {
     const desc = RAPIER.ColliderDesc.cuboid(wall.w / 2, 0.5, wall.h / 2);
-    desc.setTranslation(wall.x + 0.5, 0, wall.z + 0.5);
+    desc.setTranslation(wall.x + 0.5, 0.5, wall.z + 0.5);
     world.createCollider(desc);
   }
 

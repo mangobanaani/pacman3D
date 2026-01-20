@@ -29,3 +29,17 @@ dist-ssr
 # Playwright artifacts
 test-results/
 playwright-report/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+
+# Vercel
+.vercel/

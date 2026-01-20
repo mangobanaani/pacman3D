@@ -15,9 +15,9 @@ export function createPlayerEntity(
 
   Position.x[entity] = options.x;
   Position.z[entity] = options.z;
-  Direction.x[entity] = 1;
+  Direction.x[entity] = 0;
   Direction.z[entity] = 0;
-  DesiredDirection.x[entity] = 1;
+  DesiredDirection.x[entity] = 0;
   DesiredDirection.z[entity] = 0;
   Speed.value[entity] = options.speed;
 

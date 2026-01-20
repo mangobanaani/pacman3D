@@ -15,7 +15,13 @@ export function isWalkable(layout: string[], x: number, z: number) {
 }
 
 export function toGrid(pos: { x: number; z: number }): GridPos {
-  return { x: Math.round(pos.x), z: Math.round(pos.z) };
+  // Add small epsilon to handle floating point precision issues
+  // (e.g., 1.9999999999 should map to grid 2, not 1)
+  const EPSILON = 0.0001;
+  return {
+    x: Math.floor(pos.x + EPSILON),
+    z: Math.floor(pos.z + EPSILON),
+  };
 }
 
 export function toWorld(grid: GridPos) {

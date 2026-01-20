@@ -18,4 +18,5 @@ export const Speed = {
 };
 
 export const Player = {};
+export const Ghost = {};
 export const CameraTarget = {};
